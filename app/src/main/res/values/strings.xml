@@ -1,0 +1,198 @@
+<resources>
+    <string name="app_name">WithU</string>
+
+    <!-- Welcome / Splash Screen -->
+    <string name="brand_with">With</string>
+    <string name="brand_u">U</string>
+    <string name="logo_letter">W</string>
+    <string name="welcome_tagline">Stay connected with the people you trust,\nwherever you go.</string>
+    <string name="btn_get_started">Get Started</string>
+    <string name="btn_already_account">I already have an account</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to stay connected with your trusted circle</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">Login</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="go_to_register">New here? Get Started</string>
+
+    <!-- Register Screen -->
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Set up your safety profile in seconds</string>
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_phone">Phone Number (e.g., 03001234567)</string>
+    <string name="hint_password_min">Password (min 6 characters)</string>
+    <string name="btn_register">Create Account</string>
+    <string name="go_to_login">Already have an account? Login</string>
+
+    <!-- Validation & Messages -->
+    <string name="err_invalid_email">Enter a valid email</string>
+    <string name="err_empty_password">Enter your password</string>
+    <string name="err_name_required">Name is required</string>
+    <string name="err_invalid_phone">Enter a valid phone number</string>
+    <string name="err_short_password">Password must be at least 6 characters</string>
+    <string name="err_email_for_reset">Enter your registered email first</string>
+    <string name="msg_login_success">Login successful</string>
+    <string name="msg_account_created">Account created!</string>
+    <string name="msg_reset_sent">Password reset email sent!</string>
+    <string name="btn_back">‹ Back</string>
+
+    <!-- Dashboard Header -->
+    <string name="dashboard_welcome">Welcome back</string>
+    <string name="dashboard_greeting_default">Stay safe</string>
+    <string name="dashboard_greeting_format">Stay safe, %1$s</string>
+    <string name="btn_logout">Logout</string>
+
+    <!-- SOS Centerpiece -->
+    <string name="btn_sos">SOS</string>
+    <string name="sos_hint">Press to alert your trusted contacts</string>
+
+    <!-- Feature Cards -->
+    <string name="card_current_location_title">Current Location</string>
+    <string name="card_current_location_sub">View &amp; share your current GPS pin</string>
+    <string name="status_gps_ready">Ready</string>
+
+    <string name="card_fake_call_title">Fake Call</string>
+    <string name="card_fake_call_sub">Schedule an excuse to leave</string>
+
+    <string name="card_contacts_title">Emergency Contacts</string>
+    <string name="card_contacts_sub_default">Manage trusted contacts</string>
+    <string name="card_contacts_count_format">%1$d trusted contacts</string>
+
+    <!-- Shake-to-SOS -->
+    <string name="shake_to_sos_label">Shake-to-SOS</string>
+    <string name="shake_status_on">On</string>
+    <string name="shake_status_off">Off</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_contacts">Contacts</string>
+    <string name="nav_safe">Safe</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Placeholders & Dialogs -->
+    <string name="msg_sos_coming_soon">SOS module (Member 2) will link here</string>
+    <string name="msg_location_coming_soon">Current Location module will link here</string>
+    <string name="msg_feature_next">We will build this screen in the next step!</string>
+    <string name="dialog_logout_title">Sign Out</string>
+    <string name="dialog_logout_msg">Are you sure you want to log out of WithU?</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <!-- Trusted Contacts Screen -->
+    <string name="contacts_title">Trusted Contacts</string>
+    <string name="contacts_subtitle">People notified during an SOS alert</string>
+    <string name="btn_add_contact">+ Add contact</string>
+    <string name="emergency_numbers_heading">Emergency numbers</string>
+    <string name="emergency_police_name">Police</string>
+    <string name="emergency_police_num">15</string>
+    <string name="emergency_rescue_name">Rescue</string>
+    <string name="emergency_rescue_num">1122</string>
+
+    <!-- Contact Item & Dialogs -->
+    <string name="btn_call">Call</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_save">Save</string>
+    <string name="dialog_add_contact_title">Add Trusted Contact</string>
+    <string name="dialog_edit_contact_title">Edit Contact</string>
+    <string name="hint_contact_name">Contact Name (e.g., Ammi)</string>
+    <string name="hint_contact_phone">Phone Number (e.g., 03001234567)</string>
+    <string name="err_contact_name">Enter a contact name</string>
+    <string name="err_contact_phone">Enter a valid phone number (min 10 digits)</string>
+    <string name="msg_contact_saved">Contact saved</string>
+    <string name="msg_contact_updated">Contact updated</string>
+    <string name="msg_contact_deleted">Contact deleted</string>
+    <string name="contacts_empty_hint">No trusted contacts yet. Tap + Add contact below.</string>
+
+    <!-- Fake Call Setup Screen -->
+    <string name="fake_call_title">Fake Call</string>
+    <string name="fake_call_subtitle">Trigger a realistic incoming call to exit uncomfortable situations</string>
+    <string name="label_caller_name">Caller Name</string>
+    <string name="hint_caller_name">Enter caller name (e.g., Ammi)</string>
+    <string name="default_caller_name">Ammi</string>
+    <string name="preset_ammi">Ammi</string>
+    <string name="preset_bhai">Bhai</string>
+    <string name="preset_home">Home</string>
+
+    <string name="label_call_delay">Trigger Delay</string>
+    <string name="delay_now">Now</string>
+    <string name="delay_5s">5 sec</string>
+    <string name="delay_15s">15 sec</string>
+    <string name="delay_30s">30 sec</string>
+
+    <string name="btn_start_fake_call">Start Fake Call</string>
+    <string name="btn_cancel_timer">Cancel Scheduled Call</string>
+    <string name="msg_call_scheduled_format">Incoming call from %1$s in %2$d seconds…</string>
+    <string name="msg_call_cancelled">Fake call cancelled</string>
+    <string name="err_caller_name_required">Enter a caller name</string>
+
+    <!-- Incoming Call Screen -->
+    <string name="status_incoming_call">Incoming call</string>
+    <string name="label_mobile">Mobile</string>
+    <string name="btn_decline">Decline</string>
+    <string name="btn_answer">Answer</string>
+    <string name="btn_end_call">End Call</string>
+    <string name="initial_call_timer">00:00</string>
+
+    <!-- Active In-Call Control Grid -->
+    <string name="call_ctrl_mute">Mute</string>
+    <string name="call_ctrl_keypad">Keypad</string>
+    <string name="call_ctrl_speaker">Speaker</string>
+    <string name="call_ctrl_add">Add call</string>
+    <string name="call_ctrl_hold">Hold</string>
+    <string name="call_ctrl_contacts">Contacts</string>
+    <string name="call_carrier_label">HD Voice • SIM 1</string>//
+
+    <!-- Reached Safely Screen -->
+    <string name="safe_title">Reached Safely</string>
+    <string name="safe_subtitle">Set an arrival reminder so you never forget to check in</string>
+    <string name="label_destination">Destination</string>
+    <string name="hint_destination">Where are you heading? (e.g., Home)</string>
+    <string name="default_destination">Home</string>
+    <string name="preset_dest_home">Home</string>
+    <string name="preset_dest_uni">University</string>
+    <string name="preset_dest_hostel">Hostel</string>
+
+    <string name="label_eta_minutes">Estimated Arrival Time (Minutes)</string>
+    <string name="hint_custom_minutes">Enter minutes (e.g., 20)</string>
+    <string name="preset_1m">1 min (Test)</string>
+    <string name="preset_15m">15 min</string>
+    <string name="preset_30m">30 min</string>
+    <string name="preset_60m">60 min</string>
+
+    <string name="btn_start_arrival_timer">Start Arrival Reminder</string>
+    <string name="btn_cancel_arrival_timer">Cancel Reminder</string>
+    <string name="active_timer_heading">Reminder Active</string>
+    <string name="active_timer_sub_format">Heading to %1$s • Time remaining</string>
+    <string name="time_up_status">Time\'s up! Have you arrived?</string>
+
+    <string name="label_checkin_actions">Send or Copy Safe Message</string>
+    <string name="btn_send_sms_safe">Send via SMS</string>
+    <string name="btn_copy_safe_msg">Copy Message</string>
+    <string name="btn_mark_reached">I\'ve Reached Safely</string>
+
+    <string name="safe_sms_template">Hey! I\'ve reached %1$s safely. (Sent via WithU)</string>
+    <string name="last_checkin_format">Last safe check-in: %1$s</string>
+    <string name="msg_timer_started_format">Arrival reminder set for %1$d min</string>
+    <string name="msg_timer_cancelled">Arrival reminder cancelled</string>
+    <string name="msg_copied_clipboard">Message copied! Paste it in WhatsApp or any chat</string>
+    <string name="msg_marked_safe">Marked as reached safely!</string>
+    <string name="msg_no_contacts_sms">No trusted contacts saved yet — opening blank SMS</string>
+    <string name="err_invalid_minutes">Enter at least 1 minute</string>
+
+    <!-- Arrival Notification -->
+    <string name="notif_channel_safety_name">Arrival Safety Reminders</string>
+    <string name="notif_channel_safety_desc">Reminds you to confirm when you reach your destination</string>
+    <string name="notif_arrival_title">Reached %1$s safely?</string>
+    <string name="notif_arrival_body">Your arrival timer is up. Tap to send or copy your safe check-in message.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Profile &amp; Settings</string>
+    <string name="settings_subtitle">Manage your safety preferences and account</string>
+    <string name="label_account_info">Account Information</string>
+    <string name="btn_update_profile">Save Profile Changes</string>
+    <string name="btn_send_reset_email">Send Password Reset Email</string>
+    <string name="msg_profile_updated">Profile updated successfully</string>
+</resources>
