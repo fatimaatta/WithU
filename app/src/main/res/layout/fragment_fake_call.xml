@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/withu_bg"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="24dp">
+
+    <TextView
+        android:id="@+id/tvFakeCallFragmentSub"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/fake_call_subtitle"
+        android:textColor="@color/withu_text_muted"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Caller Name Card -->
+    <RelativeLayout
+        android:id="@+id/cardCallerConfig"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/bg_card_white"
+        android:elevation="2dp"
+        android:padding="18dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvFakeCallFragmentSub">
+
+        <TextView
+            android:id="@+id/tvLabelCaller"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_caller_name"
+            android:textColor="@color/withu_ink"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etCallerName"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_below="@id/tvLabelCaller"
+            android:layout_marginTop="10dp"
+            android:autofillHints="name"
+            android:background="@drawable/bg_input_field"
+            android:hint="@string/hint_caller_name"
+            android:inputType="textPersonName"
+            android:text="@string/default_caller_name"
+            android:textColor="@color/withu_ink"
+            android:textColorHint="@color/withu_text_muted" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/etCallerName"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/chipAmmi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_pill_blush"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:text="@string/preset_ammi"
+                android:textColor="@color/withu_crimson"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/chipBhai"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_pill_blush"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:text="@string/preset_bhai"
+                android:textColor="@color/withu_crimson"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/chipHome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_blush"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:text="@string/preset_home"
+                android:textColor="@color/withu_crimson"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <!-- Delay Selection Card -->
+    <RelativeLayout
+        android:id="@+id/cardDelayConfig"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_card_white"
+        android:elevation="2dp"
+        android:padding="18dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardCallerConfig">
+
+        <TextView
+            android:id="@+id/tvLabelDelay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_call_delay"
+            android:textColor="@color/withu_ink"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgDelayOptions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvLabelDelay"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbDelayNow"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:buttonTint="@color/withu_crimson"
+                android:checked="true"
+                android:text="@string/delay_now"
+                android:textColor="@color/withu_ink"
+                android:textSize="13sp" />
+
+            <RadioButton
+                android:id="@+id/rbDelay5s"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:buttonTint="@color/withu_crimson"
+                android:text="@string/delay_5s"
+                android:textColor="@color/withu_ink"
+                android:textSize="13sp" />
+
+            <RadioButton
+                android:id="@+id/rbDelay15s"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:buttonTint="@color/withu_crimson"
+                android:text="@string/delay_15s"
+                android:textColor="@color/withu_ink"
+                android:textSize="13sp" />
+
+            <RadioButton
+                android:id="@+id/rbDelay30s"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:buttonTint="@color/withu_crimson"
+                android:text="@string/delay_30s"
+                android:textColor="@color/withu_ink"
+                android:textSize="13sp" />
+        </RadioGroup>
+    </RelativeLayout>
+
+    <!-- Scheduled Countdown Status Text -->
+    <TextView
+        android:id="@+id/tvScheduleStatus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:textColor="@color/withu_crimson"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardDelayConfig" />
+
+    <!-- Bottom Trigger / Cancel Buttons -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnCancelScheduledCall"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_btn_outline"
+        android:text="@string/btn_cancel_timer"
+        android:textAllCaps="false"
+        android:textColor="@color/withu_crimson"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/btnStartFakeCall"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnStartFakeCall"
+        android:layout_width="0dp"
+        android:layout_height="54dp"
+        android:background="@drawable/bg_btn_primary"
+        android:text="@string/btn_start_fake_call"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

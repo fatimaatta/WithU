@@ -1,4 +1,4 @@
-package com.example.withu;
+package com.example.withu.UI;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -14,6 +14,7 @@ import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.SwitchCompat;
 
 
+import com.example.withu.R;
 import com.example.withu.auth.LoginActivity;
 import com.example.withu.fakecall.FakeCallActivity;
 

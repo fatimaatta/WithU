@@ -10,13 +10,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import com.example.withu.MainActivity;
+import com.example.withu.UI.MainActivity;
 import com.example.withu.R;
+import com.example.withu.UI.activity_fragment.MainActivityFragment;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -92,7 +89,7 @@ public class RegisterActivity extends AppCompatActivity {
                                 .setValue(profile)
                                 .addOnCompleteListener(task -> {
                                     Toast.makeText(this, R.string.msg_account_created, Toast.LENGTH_SHORT).show();
-                                    Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
+                                    Intent intent = new Intent(RegisterActivity.this, MainActivityFragment.class);
                                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                                     startActivity(intent);
                                     finish();

@@ -35,7 +35,7 @@ public class SafetyReminderReceiver extends BroadcastReceiver {
 
         createNotificationChannel(context);
 
-        Intent openIntent = new Intent(context, ReachedSafelyActivity.class);
+        Intent openIntent = new Intent(context, com.example.withu.UI.activity_fragment.MainActivityFragment.class);
         openIntent.putExtra(EXTRA_DESTINATION, destination);
         openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
 

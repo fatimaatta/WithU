@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/withu_bg"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="24dp">
+
+    <TextView
+        android:id="@+id/tvSettingsFragmentSub"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_subtitle"
+        android:textColor="@color/withu_text_muted"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Profile Edit Card -->
+    <RelativeLayout
+        android:id="@+id/cardProfileSettings"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_card_white"
+        android:elevation="2dp"
+        android:padding="18dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSettingsFragmentSub">
+
+        <TextView
+            android:id="@+id/tvAccountHeading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_account_info"
+            android:textColor="@color/withu_ink"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSettingsEmail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvAccountHeading"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/withu_text_muted"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etSettingsName"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_below="@id/tvSettingsEmail"
+            android:layout_marginTop="12dp"
+            android:autofillHints="name"
+            android:background="@drawable/bg_input_field"
+            android:hint="@string/hint_full_name"
+            android:inputType="textPersonName"
+            android:textColor="@color/withu_ink"
+            android:textColorHint="@color/withu_text_muted" />
+
+        <EditText
+            android:id="@+id/etSettingsPhone"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_below="@id/etSettingsName"
+            android:layout_marginTop="10dp"
+            android:autofillHints="phone"
+            android:background="@drawable/bg_input_field"
+            android:hint="@string/hint_phone"
+            android:inputType="phone"
+            android:textColor="@color/withu_ink"
+            android:textColorHint="@color/withu_text_muted" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnUpdateProfile"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_below="@id/etSettingsPhone"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_btn_primary"
+            android:text="@string/btn_update_profile"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <!-- Shake-to-SOS Toggle Card -->
+    <RelativeLayout
+        android:id="@+id/cardShakeSettings"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_card_white"
+        android:elevation="2dp"
+        android:padding="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardProfileSettings">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:text="@string/shake_to_sos_label"
+            android:textColor="@color/withu_ink"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchSettingsShake"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            app:thumbTint="@color/white"
+            app:trackTint="@color/withu_crimson" />
+    </RelativeLayout>
+
+    <!-- Bottom Password Reset & Logout Buttons -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnResetPasswordSettings"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_btn_outline"
+        android:text="@string/btn_send_reset_email"
+        android:textAllCaps="false"
+        android:textColor="@color/withu_crimson"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/btnLogoutSettings"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnLogoutSettings"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:background="@drawable/bg_pill_blush"
+        android:text="@string/btn_logout"
+        android:textAllCaps="false"
+        android:textColor="@color/withu_crimson"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

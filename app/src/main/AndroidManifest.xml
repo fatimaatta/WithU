@@ -14,6 +14,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.WithU">
+
         <activity
             android:name=".auth.SplashActivity"
             android:exported="true"
@@ -21,46 +22,37 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
         <activity
             android:name=".auth.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".auth.RegisterActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Single Main Host Activity for All Fragments -->
         <activity
-            android:name=".MainActivity"
+            android:name=".UI.activity_fragment.MainActivityFragment"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".contacts.ContactsActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".fakecall.FakeCallActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Full-Screen Incoming Call Overlay -->
         <activity
             android:name=".fakecall.IncomingCallActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".safety.ReachedSafelyActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".safety.SettingsActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
 
+        <!-- Background Arrival Reminder Receiver -->
         <receiver
             android:name=".safety.SafetyReminderReceiver"
             android:exported="false" />
+
     </application>
 
 </manifest>

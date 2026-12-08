@@ -5,13 +5,10 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatButton;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import com.example.withu.MainActivity;
+import com.example.withu.UI.MainActivity;
 import com.example.withu.R;
+import com.example.withu.UI.activity_fragment.MainActivityFragment;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class SplashActivity extends AppCompatActivity {
@@ -22,7 +19,7 @@ public class SplashActivity extends AppCompatActivity {
 
         // Skip welcome screen if user is already signed in
         if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-            startActivity(new Intent(this, MainActivity.class));
+            startActivity(new Intent(this, MainActivityFragment.class));
             finish();
             return;
         }
