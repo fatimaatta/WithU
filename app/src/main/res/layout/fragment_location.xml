@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/withu_bg"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="24dp">
+
+    <TextView
+        android:id="@+id/tvLocationFragmentSub"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/location_subtitle"
+        android:textColor="@color/withu_text_muted"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Live GPS Status & Address Card -->
+    <RelativeLayout
+        android:id="@+id/cardLocationDetails"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/bg_card_white"
+        android:elevation="2dp"
+        android:padding="18dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvLocationFragmentSub">
+
+        <ImageView
+            android:id="@+id/ivLocationPin"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:background="@drawable/bg_circle_crimson"
+            android:contentDescription="@string/location_title"
+            android:padding="11dp"
+            android:src="@android:drawable/ic_dialog_map"
+            app:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/tvGpsBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignTop="@id/ivLocationPin"
+            android:background="@drawable/bg_pill_blush"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="5dp"
+            android:text="@string/status_fetching_gps"
+            android:textColor="@color/withu_crimson"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvLabelAddress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/ivLocationPin"
+            android:layout_marginTop="16dp"
+            android:text="@string/label_detected_address"
+            android:textColor="@color/withu_text_muted"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvDetectedAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvLabelAddress"
+            android:layout_marginTop="4dp"
+            android:text="@string/address_placeholder"
+            android:textColor="@color/withu_ink"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvLabelCoords"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvDetectedAddress"
+            android:layout_marginTop="14dp"
+            android:text="@string/label_coordinates"
+            android:textColor="@color/withu_text_muted"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvCoordinates"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvLabelCoords"
+            android:layout_marginTop="4dp"
+            android:text="@string/coords_placeholder"
+            android:textColor="@color/withu_crimson"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <!-- Refresh GPS & Open in Maps Row -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/locationSecondaryRow"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardLocationDetails">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnRefreshLocation"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_btn_outline"
+            android:text="@string/btn_refresh_location"
+            android:textAllCaps="false"
+            android:textColor="@color/withu_crimson"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnOpenInMaps"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnOpenInMaps"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_pill_blush"
+            android:text="@string/btn_open_in_maps"
+            android:textAllCaps="false"
+            android:textColor="@color/withu_crimson"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnRefreshLocation"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Primary Share Live Location Button -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnShareLocation"
+        android:layout_width="0dp"
+        android:layout_height="54dp"
+        android:background="@drawable/bg_btn_primary"
+        android:text="@string/btn_share_location"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/withu_ink"
+    android:fitsSystemWindows="true"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="28dp">
+
+    <!-- Top Call Status ("Incoming call" or running timer "00:05") -->
+    <TextView
+        android:id="@+id/tvCallStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/status_incoming_call"
+        android:textColor="@color/withu_blush"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Concentric Caller Avatar -->
+    <RelativeLayout
+        android:id="@+id/callerAvatarContainer"
+        android:layout_width="116dp"
+        android:layout_height="116dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_caller_outer_ring"
+        android:padding="14dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCallStatus">
+
+        <TextView
+            android:id="@+id/tvCallerInitial"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_caller_inner_circle"
+            android:gravity="center"
+            android:text="@string/logo_letter"
+            android:textColor="@color/white"
+            android:textSize="36sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <!-- Caller Name -->
+    <TextView
+        android:id="@+id/tvIncomingCallerName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/default_caller_name"
+        android:textColor="@color/white"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/callerAvatarContainer" />
+
+    <!-- Subtitle ("Mobile" -> switches to "HD Voice • SIM 1" when answered) -->
+    <TextView
+        android:id="@+id/tvCallSubLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/label_mobile"
+        android:textColor="@color/withu_blush"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvIncomingCallerName" />
+
+    <!-- Active Call 3x2 Control Grid (Shown after tapping Answer) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/activeCallControlsGrid"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="28dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/btnEndActiveCall"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Row 1, Col 1: Mute -->
+        <LinearLayout
+            android:id="@+id/btnCtrlMute"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="8dp"
+            app:layout_constraintEnd_toStartOf="@id/btnCtrlKeypad"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/ivCtrlMute"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_call_ctrl_normal"
+                android:contentDescription="@string/call_ctrl_mute"
+                android:padding="17dp"
+                android:src="@android:drawable/ic_btn_speak_now"
+                app:tint="@color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/call_ctrl_mute"
+                android:textColor="@color/withu_blush"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Row 1, Col 2: Keypad -->
+        <LinearLayout
+            android:id="@+id/btnCtrlKeypad"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="8dp"
+            app:layout_constraintEnd_toStartOf="@id/btnCtrlSpeaker"
+            app:layout_constraintStart_toEndOf="@id/btnCtrlMute"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_call_ctrl_normal"
+                android:contentDescription="@string/call_ctrl_keypad"
+                android:padding="17dp"
+                android:src="@android:drawable/ic_dialog_dialer"
+                app:tint="@color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/call_ctrl_keypad"
+                android:textColor="@color/withu_blush"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Row 1, Col 3: Speaker -->
+        <LinearLayout
+            android:id="@+id/btnCtrlSpeaker"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnCtrlKeypad"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/ivCtrlSpeaker"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_call_ctrl_normal"
+                android:contentDescription="@string/call_ctrl_speaker"
+                android:padding="17dp"
+                android:src="@android:drawable/ic_lock_silent_mode_off"
+                app:tint="@color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/call_ctrl_speaker"
+                android:textColor="@color/withu_blush"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Row 2, Col 1: Add call -->
+        <LinearLayout
+            android:id="@+id/btnCtrlAddCall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="8dp"
+            app:layout_constraintEnd_toStartOf="@id/btnCtrlHold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnCtrlMute">
+
+            <ImageView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_call_ctrl_normal"
+                android:contentDescription="@string/call_ctrl_add"
+                android:padding="17dp"
+                android:src="@android:drawable/ic_input_add"
+                app:tint="@color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/call_ctrl_add"
+                android:textColor="@color/withu_blush"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Row 2, Col 2: Hold -->
+        <LinearLayout
+            android:id="@+id/btnCtrlHold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="8dp"
+            app:layout_constraintEnd_toStartOf="@id/btnCtrlContacts"
+            app:layout_constraintStart_toEndOf="@id/btnCtrlAddCall"
+            app:layout_constraintTop_toBottomOf="@id/btnCtrlKeypad">
+
+            <ImageView
+                android:id="@+id/ivCtrlHold"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_call_ctrl_normal"
+                android:contentDescription="@string/call_ctrl_hold"
+                android:padding="17dp"
+                android:src="@android:drawable/ic_media_pause"
+                app:tint="@color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/call_ctrl_hold"
+                android:textColor="@color/withu_blush"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Row 2, Col 3: Contacts -->
+        <LinearLayout
+            android:id="@+id/btnCtrlContacts"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnCtrlHold"
+            app:layout_constraintTop_toBottomOf="@id/btnCtrlSpeaker">
+
+            <ImageView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_call_ctrl_normal"
+                android:contentDescription="@string/call_ctrl_contacts"
+                android:padding="17dp"
+                android:src="@android:drawable/ic_menu_myplaces"
+                app:tint="@color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/call_ctrl_contacts"
+                android:textColor="@color/withu_blush"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Ringing State Controls: Decline & Answer -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/incomingActionsContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:id="@+id/btnDeclineCall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnAnswerCall"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/bg_circle_rose"
+                android:contentDescription="@string/btn_decline"
+                android:padding="22dp"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                app:tint="@color/withu_ink" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/btn_decline"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnAnswerCall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnDeclineCall"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/bg_circle_bg_light"
+                android:contentDescription="@string/btn_answer"
+                android:padding="20dp"
+                android:src="@android:drawable/stat_sys_phone_call"
+                app:tint="@color/withu_crimson" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/btn_answer"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Active Call State Control: End Call -->
+    <LinearLayout
+        android:id="@+id/btnEndActiveCall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_circle_rose"
+            android:contentDescription="@string/btn_end_call"
+            android:padding="22dp"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="@color/withu_ink" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/btn_end_call"
+            android:textColor="@color/white"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_card_white"
+    android:elevation="2dp"
+    android:padding="14dp">
+
+    <!-- Circular Initial Avatar -->
+    <TextView
+        android:id="@+id/tvContactInitial"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:background="@drawable/bg_pill_blush"
+        android:gravity="center"
+        android:text="@string/logo_letter"
+        android:textColor="@color/withu_crimson"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <!-- Edit Pill Button -->
+    <TextView
+        android:id="@+id/btnItemEdit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:background="@drawable/bg_pill_blush"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
+        android:text="@string/btn_edit"
+        android:textColor="@color/withu_crimson"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- Call Pill Button -->
+    <TextView
+        android:id="@+id/btnItemCall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="8dp"
+        android:layout_toStartOf="@id/btnItemEdit"
+        android:background="@drawable/bg_pill_blush"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
+        android:text="@string/btn_call"
+        android:textColor="@color/withu_crimson"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- Name & Phone Number -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        android:layout_toStartOf="@id/btnItemCall"
+        android:layout_toEndOf="@id/tvContactInitial">
+
+        <TextView
+            android:id="@+id/tvContactName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/withu_ink"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvContactPhone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvContactName"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/withu_text_muted"
+            android:textSize="12sp" />
+    </RelativeLayout>
+
+</RelativeLayout>

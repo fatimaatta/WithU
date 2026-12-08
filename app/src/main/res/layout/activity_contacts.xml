@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/withu_bg"
+    android:fitsSystemWindows="true"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="24dp">
+
+    <!-- Top Header -->
+    <RelativeLayout
+        android:id="@+id/contactsHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvBackContacts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:paddingVertical="4dp"
+            android:text="@string/btn_back"
+            android:textColor="@color/withu_text_muted"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvContactsScreenTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvBackContacts"
+            android:layout_marginTop="6dp"
+            android:text="@string/contacts_title"
+            android:textColor="@color/withu_ink"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvContactsScreenTitle"
+            android:layout_marginTop="2dp"
+            android:text="@string/contacts_subtitle"
+            android:textColor="@color/withu_text_muted"
+            android:textSize="13sp" />
+    </RelativeLayout>
+
+    <!-- Bottom Emergency Numbers Section -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/emergencyNumbersSection"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/tvEmergencyHeading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/emergency_numbers_heading"
+            android:textColor="@color/withu_ink"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Police 15 Card -->
+        <RelativeLayout
+            android:id="@+id/cardPolice"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_card_white"
+            android:clickable="true"
+            android:elevation="2dp"
+            android:focusable="true"
+            android:padding="12dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/cardRescue"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvEmergencyHeading">
+
+            <ImageView
+                android:id="@+id/ivPoliceIcon"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_circle_crimson"
+                android:contentDescription="@string/emergency_police_name"
+                android:padding="9dp"
+                android:src="@android:drawable/stat_sys_phone_call"
+                app:tint="@color/white" />
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="10dp"
+                android:layout_toEndOf="@id/ivPoliceIcon">
+
+                <TextView
+                    android:id="@+id/tvPoliceName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/emergency_police_name"
+                    android:textColor="@color/withu_ink"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/tvPoliceName"
+                    android:text="@string/emergency_police_num"
+                    android:textColor="@color/withu_text_muted"
+                    android:textSize="12sp" />
+            </RelativeLayout>
+        </RelativeLayout>
+
+        <!-- Rescue 1122 Card -->
+        <RelativeLayout
+            android:id="@+id/cardRescue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card_white"
+            android:clickable="true"
+            android:elevation="2dp"
+            android:focusable="true"
+            android:padding="12dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/cardPolice"
+            app:layout_constraintTop_toBottomOf="@id/tvEmergencyHeading">
+
+            <ImageView
+                android:id="@+id/ivRescueIcon"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_circle_crimson"
+                android:contentDescription="@string/emergency_rescue_name"
+                android:padding="9dp"
+                android:src="@android:drawable/stat_sys_phone_call"
+                app:tint="@color/white" />
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="10dp"
+                android:layout_toEndOf="@id/ivRescueIcon">
+
+                <TextView
+                    android:id="@+id/tvRescueName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/emergency_rescue_name"
+                    android:textColor="@color/withu_ink"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/tvRescueName"
+                    android:text="@string/emergency_rescue_num"
+                    android:textColor="@color/withu_text_muted"
+                    android:textSize="12sp" />
+            </RelativeLayout>
+        </RelativeLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- + Add Contact Button -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnAddContact"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/bg_btn_primary"
+        android:text="@string/btn_add_contact"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/emergencyNumbersSection"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Empty List Hint -->
+    <TextView
+        android:id="@+id/tvEmptyContacts"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="16dp"
+        android:text="@string/contacts_empty_hint"
+        android:textColor="@color/withu_text_muted"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/btnAddContact"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/contactsHeader" />
+
+    <!-- Trusted Contacts RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvContacts"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginVertical="14dp"
+        app:layout_constraintBottom_toTopOf="@id/btnAddContact"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/contactsHeader" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

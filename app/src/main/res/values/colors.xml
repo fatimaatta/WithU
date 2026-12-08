@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- WithU Official Brand Palette -->
+    <color name="withu_ink">#3A0A12</color>
+    <color name="withu_deep">#6E0F1E</color>
+    <color name="withu_crimson">#A1192B</color>
+    <color name="withu_rose">#C9535C</color>
+    <color name="withu_blush">#F6D3D3</color>
+    <color name="withu_bg">#FBECEA</color>
+    <color name="withu_text_muted">#7A4950</color>
+</resources>

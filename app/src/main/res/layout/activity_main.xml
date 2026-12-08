@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/withu_bg"
+    android:fitsSystemWindows="true"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="24dp">
+
+    <!-- Top Header Bar -->
+    <RelativeLayout
+        android:id="@+id/headerContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/ivHeaderLogo"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_withu_logo" />
+
+        <TextView
+            android:id="@+id/btnLogoutHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bg_card_white"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp"
+            android:text="@string/btn_logout"
+            android:textColor="@color/withu_crimson"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:layout_toStartOf="@id/btnLogoutHeader"
+            android:layout_toEndOf="@id/ivHeaderLogo">
+
+            <TextView
+                android:id="@+id/tvWelcomeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dashboard_welcome"
+                android:textColor="@color/withu_text_muted"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvUserGreeting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tvWelcomeLabel"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/dashboard_greeting_default"
+                android:textColor="@color/withu_ink"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+    <!-- Floating Bottom Navigation Pill -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bottomNavContainer"
+        android:layout_width="0dp"
+        android:layout_height="68dp"
+        android:background="@drawable/bg_card_white"
+        android:elevation="4dp"
+        android:padding="6dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_pill_blush"
+            android:gravity="center"
+            android:text="@string/nav_home"
+            android:textColor="@color/withu_crimson"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:drawableTopCompat="@android:drawable/ic_menu_compass"
+            app:drawableTint="@color/withu_crimson"
+            app:layout_constraintEnd_toStartOf="@id/navContacts"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/navContacts"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/nav_contacts"
+            android:textColor="@color/withu_text_muted"
+            android:textSize="12sp"
+            app:drawableTopCompat="@android:drawable/ic_menu_myplaces"
+            app:drawableTint="@color/withu_text_muted"
+            app:layout_constraintEnd_toStartOf="@id/navSafe"
+            app:layout_constraintStart_toEndOf="@id/navHome" />
+
+        <TextView
+            android:id="@+id/navSafe"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/nav_safe"
+            android:textColor="@color/withu_text_muted"
+            android:textSize="12sp"
+            app:drawableTopCompat="@android:drawable/checkbox_on_background"
+            app:drawableTint="@color/withu_text_muted"
+            app:layout_constraintEnd_toStartOf="@id/navSettings"
+            app:layout_constraintStart_toEndOf="@id/navContacts" />
+
+        <TextView
+            android:id="@+id/navSettings"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/nav_settings"
+            android:textColor="@color/withu_text_muted"
+            android:textSize="12sp"
+            app:drawableTopCompat="@android:drawable/ic_menu_preferences"
+            app:drawableTint="@color/withu_text_muted"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/navSafe" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Scrollable Middle Content: SOS Button + Feature Cards + Shake Toggle -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginVertical="16dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerContainer">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Concentric SOS Button -->
+            <RelativeLayout
+                android:id="@+id/sosHaloContainer"
+                android:layout_width="176dp"
+                android:layout_height="176dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_sos_outer_ring"
+                android:padding="18dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnSos"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_sos_circle"
+                    android:elevation="6dp"
+                    android:text="@string/btn_sos"
+                    android:textColor="@color/white"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/tvSosHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/sos_hint"
+                android:textColor="@color/withu_text_muted"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/sosHaloContainer" />
+
+            <!-- Card 1: Current Location -->
+            <RelativeLayout
+                android:id="@+id/cardCurrentLocation"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_card_white"
+                android:clickable="true"
+                android:elevation="2dp"
+                android:focusable="true"
+                android:padding="14dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvSosHint">
+
+                <ImageView
+                    android:id="@+id/ivIconLocation"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_circle_crimson"
+                    android:contentDescription="@string/card_current_location_title"
+                    android:padding="10dp"
+                    android:src="@android:drawable/ic_dialog_map"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:id="@+id/tvLocationBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_pill_blush"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="@string/status_gps_ready"
+                    android:textColor="@color/withu_crimson"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_toStartOf="@id/tvLocationBadge"
+                    android:layout_toEndOf="@id/ivIconLocation">
+
+                    <TextView
+                        android:id="@+id/tvLocationTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/card_current_location_title"
+                        android:textColor="@color/withu_ink"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/tvLocationTitle"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/card_current_location_sub"
+                        android:textColor="@color/withu_text_muted"
+                        android:textSize="12sp" />
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <!-- Card 2: Fake Call -->
+            <RelativeLayout
+                android:id="@+id/cardFakeCall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card_white"
+                android:clickable="true"
+                android:elevation="2dp"
+                android:focusable="true"
+                android:padding="14dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cardCurrentLocation">
+
+                <ImageView
+                    android:id="@+id/ivIconFakeCall"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_circle_crimson"
+                    android:contentDescription="@string/card_fake_call_title"
+                    android:padding="10dp"
+                    android:src="@android:drawable/stat_sys_phone_call"
+                    app:tint="@color/white" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:layout_toEndOf="@id/ivIconFakeCall">
+
+                    <TextView
+                        android:id="@+id/tvFakeCallTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/card_fake_call_title"
+                        android:textColor="@color/withu_ink"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/tvFakeCallTitle"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/card_fake_call_sub"
+                        android:textColor="@color/withu_text_muted"
+                        android:textSize="12sp" />
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <!-- Card 3: Emergency Contacts -->
+            <RelativeLayout
+                android:id="@+id/cardContacts"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card_white"
+                android:clickable="true"
+                android:elevation="2dp"
+                android:focusable="true"
+                android:padding="14dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cardFakeCall">
+
+                <ImageView
+                    android:id="@+id/ivIconContacts"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_circle_crimson"
+                    android:contentDescription="@string/card_contacts_title"
+                    android:padding="10dp"
+                    android:src="@android:drawable/ic_menu_myplaces"
+                    app:tint="@color/white" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:layout_toEndOf="@id/ivIconContacts">
+
+                    <TextView
+                        android:id="@+id/tvContactsTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/card_contacts_title"
+                        android:textColor="@color/withu_ink"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvContactsSubtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/tvContactsTitle"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/card_contacts_sub_default"
+                        android:textColor="@color/withu_text_muted"
+                        android:textSize="12sp" />
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <!-- Shake-to-SOS Row -->
+            <RelativeLayout
+                android:id="@+id/shakeRowContainer"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:paddingHorizontal="4dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cardContacts">
+
+                <TextView
+                    android:id="@+id/tvShakeLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:text="@string/shake_to_sos_label"
+                    android:textColor="@color/withu_ink"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvShakeState"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="8dp"
+                    android:layout_toEndOf="@id/tvShakeLabel"
+                    android:text="@string/shake_status_on"
+                    android:textColor="@color/withu_text_muted"
+                    android:textSize="14sp" />
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchShakeSos"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:checked="true"
+                    app:thumbTint="@color/white"
+                    app:trackTint="@color/withu_crimson" />
+            </RelativeLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
