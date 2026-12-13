@@ -35,6 +35,7 @@ import com.example.withu.R;
 import com.example.withu.contacts.AppDatabase;
 import com.example.withu.contacts.ContactEntity;
 import com.example.withu.safety.SafetyReminderReceiver;
+import com.example.withu.safety.SafetyTimerService;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.FirebaseDatabase;
@@ -175,6 +176,8 @@ public class ReachedSafelyFragment extends Fragment {
                 .apply();
 
         scheduleAlarm(triggerAtMillis, destination);
+        SafetyTimerService.startTimerService(requireContext());
+
         Toast.makeText(getContext(), getString(R.string.msg_timer_started_format, minutes), Toast.LENGTH_SHORT).show();
         refreshTimerStateUi();
     }
@@ -183,17 +186,28 @@ public class ReachedSafelyFragment extends Fragment {
         AlarmManager alarmManager = (AlarmManager) requireContext().getSystemService(Context.ALARM_SERVICE);
         if (alarmManager == null) return;
 
-        Intent intent = new Intent(requireContext(), SafetyReminderReceiver.class);
-        intent.putExtra(SafetyReminderReceiver.EXTRA_DESTINATION, destination);
+        Intent receiverIntent = new Intent(requireContext(), SafetyReminderReceiver.class);
+        receiverIntent.putExtra(SafetyReminderReceiver.EXTRA_DESTINATION, destination);
 
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(
+        PendingIntent alarmPendingIntent = PendingIntent.getBroadcast(
                 requireContext(),
                 SafetyReminderReceiver.NOTIFICATION_ID,
-                intent,
+                receiverIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent);
+        Intent openAppIntent = new Intent(requireContext(), MainActivityFragment.class);
+        openAppIntent.putExtra("open_tab", "safe");
+        PendingIntent showIntent = PendingIntent.getActivity(
+                requireContext(),
+                SafetyReminderReceiver.NOTIFICATION_ID + 1,
+                openAppIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        AlarmManager.AlarmClockInfo alarmClockInfo =
+                new AlarmManager.AlarmClockInfo(triggerAtMillis, showIntent);
+        alarmManager.setAlarmClock(alarmClockInfo, alarmPendingIntent);
     }
 
     private void cancelArrivalTimer(boolean showToast) {
@@ -209,6 +223,7 @@ public class ReachedSafelyFragment extends Fragment {
             alarmManager.cancel(pendingIntent);
         }
 
+        SafetyTimerService.stopTimerService(requireContext());
         NotificationManagerCompat.from(requireContext()).cancel(SafetyReminderReceiver.NOTIFICATION_ID);
         uiHandler.removeCallbacks(countdownUpdater);
 

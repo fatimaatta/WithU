@@ -39,7 +39,8 @@ public class MainActivityFragment extends AppCompatActivity {
         setContentView(R.layout.activity_main_fragment);
 
         mAuth = FirebaseAuth.getInstance();
-        if (mAuth.getCurrentUser() == null) {
+        if (mAuth.getCurrentUser() == null || !mAuth.getCurrentUser().isEmailVerified()) {
+            mAuth.signOut();
             goToLogin();
             return;
         }

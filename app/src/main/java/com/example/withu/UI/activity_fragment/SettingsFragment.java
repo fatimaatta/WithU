@@ -1,6 +1,10 @@
 package com.example.withu.UI.activity_fragment;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -10,14 +14,18 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.AppCompatButton;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.withu.R;
 import com.example.withu.auth.LoginActivity;
+import com.example.withu.sos.SosManager;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
@@ -38,6 +46,16 @@ public class SettingsFragment extends Fragment {
 
     private FirebaseAuth mAuth;
     private DatabaseReference profileRef;
+    private SosManager sosManager;
+
+    private final ActivityResultLauncher<String> micPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+                if (isGranted) {
+                    toggleDiscreetRecording();
+                } else if (isAdded()) {
+                    Toast.makeText(getContext(), "Microphone permission is required for discreet recording", Toast.LENGTH_LONG).show();
+                }
+            });
 
     @Nullable
     @Override
@@ -51,6 +69,7 @@ public class SettingsFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         mAuth = FirebaseAuth.getInstance();
+        sosManager = SosManager.getInstance(requireContext());
 
         tvSettingsEmail = view.findViewById(R.id.tvSettingsEmail);
         etSettingsName = view.findViewById(R.id.etSettingsName);
@@ -75,21 +94,13 @@ public class SettingsFragment extends Fragment {
 
         btnUpdateProfile.setOnClickListener(v -> saveProfileChanges());
 
-        btnManualRecord.setOnClickListener(v -> {
-            if (getActivity() instanceof MainActivityFragment) {
-                ((MainActivityFragment) getActivity()).loadFragment(
-                        new SosRecordingsFragment(),
-                        "Discreet Audio Recorder",
-                        true
-                );
-            }
-        });
+        btnManualRecord.setOnClickListener(v -> toggleDiscreetRecording());
 
         btnViewRecordings.setOnClickListener(v -> {
             if (getActivity() instanceof MainActivityFragment) {
                 ((MainActivityFragment) getActivity()).loadFragment(
                         new SosRecordingsFragment(),
-                        "Saved Audio Recordings",
+                        "Saved Recordings",
                         true
                 );
             }
@@ -98,6 +109,51 @@ public class SettingsFragment extends Fragment {
         btnResetPasswordSettings.setOnClickListener(v -> sendPasswordResetEmail());
 
         btnLogoutSettings.setOnClickListener(v -> confirmLogout());
+
+        refreshManualRecordButtonUi();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        refreshManualRecordButtonUi();
+    }
+
+    private void toggleDiscreetRecording() {
+        if (sosManager.isManualRecordingActive()) {
+            sosManager.stopManualRecording();
+            refreshManualRecordButtonUi();
+            return;
+        }
+
+        if (sosManager.isSosActive() || sosManager.isAudioRecording()) {
+            Toast.makeText(getContext(), "Audio recording is already active", Toast.LENGTH_SHORT).show();
+            refreshManualRecordButtonUi();
+            return;
+        }
+
+        boolean hasMicPermission = ContextCompat.checkSelfPermission(requireContext(),
+                Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+
+        if (!hasMicPermission) {
+            micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO);
+            return;
+        }
+
+        sosManager.startManualRecording();
+        refreshManualRecordButtonUi();
+    }
+
+    private void refreshManualRecordButtonUi() {
+        if (btnManualRecord == null || sosManager == null) return;
+        boolean recording = sosManager.isManualRecordingActive();
+        if (recording) {
+            btnManualRecord.setText("Stop Discreet Recording");
+            btnManualRecord.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#C86D73")));
+        } else {
+            btnManualRecord.setText("Start Discreet Audio Recording");
+            btnManualRecord.setBackgroundTintList(null);
+        }
     }
 
     private void loadProfileData() {

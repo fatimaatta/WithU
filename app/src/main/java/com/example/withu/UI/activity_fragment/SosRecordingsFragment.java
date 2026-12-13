@@ -67,25 +67,13 @@ public class SosRecordingsFragment extends Fragment {
     private void loadRecordings() {
         listContainer.removeAllViews();
 
-        // Top Header Row with Back button
-        LinearLayout topRow = new LinearLayout(requireContext());
-        topRow.setOrientation(LinearLayout.HORIZONTAL);
-        topRow.setGravity(Gravity.CENTER_VERTICAL);
-        topRow.setPadding(0, 0, 0, dp(14));
-
-        TextView btnBack = makePillButton("← Back", Color.parseColor("#F5E1E4"), Color.parseColor("#8E2430"));
-        btnBack.setOnClickListener(v -> requireActivity().getOnBackPressedDispatcher().onBackPressed());
-        topRow.addView(btnBack);
-
         TextView header = new TextView(requireContext());
         header.setText("Saved Audio Recordings");
         header.setTextSize(18f);
         header.setTypeface(null, Typeface.BOLD);
         header.setTextColor(Color.parseColor("#2B1A1D"));
-        header.setPadding(dp(12), 0, 0, 0);
-        topRow.addView(header);
-
-        listContainer.addView(topRow);
+        header.setPadding(0, 0, 0, dp(14));
+        listContainer.addView(header);
 
         File dir = new File(requireContext().getExternalFilesDir(null), "SOS_Recordings");
         File[] files = dir.exists() ? dir.listFiles((d, name) -> name.endsWith(".m4a")) : null;

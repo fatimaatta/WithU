@@ -16,6 +16,7 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
 import com.example.withu.R;
+import com.example.withu.UI.activity_fragment.MainActivityFragment;
 
 public class SafetyReminderReceiver extends BroadcastReceiver {
 
@@ -35,7 +36,8 @@ public class SafetyReminderReceiver extends BroadcastReceiver {
 
         createNotificationChannel(context);
 
-        Intent openIntent = new Intent(context, com.example.withu.UI.activity_fragment.MainActivityFragment.class);
+        Intent openIntent = new Intent(context, MainActivityFragment.class);
+        openIntent.putExtra("open_tab", "safe");
         openIntent.putExtra(EXTRA_DESTINATION, destination);
         openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
 
@@ -51,6 +53,8 @@ public class SafetyReminderReceiver extends BroadcastReceiver {
                 .setContentTitle(context.getString(R.string.notif_arrival_title, destination))
                 .setContentText(context.getString(R.string.notif_arrival_body))
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setCategory(NotificationCompat.CATEGORY_ALARM)
+                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setDefaults(NotificationCompat.DEFAULT_ALL)
                 .setAutoCancel(true)
                 .setContentIntent(pendingIntent);
@@ -73,6 +77,7 @@ public class SafetyReminderReceiver extends BroadcastReceiver {
                     NotificationManager.IMPORTANCE_HIGH
             );
             channel.setDescription(context.getString(R.string.notif_channel_safety_desc));
+            channel.enableVibration(true);
             NotificationManager manager = context.getSystemService(NotificationManager.class);
             if (manager != null) {
                 manager.createNotificationChannel(channel);
