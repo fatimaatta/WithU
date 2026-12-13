@@ -9,12 +9,13 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.withu.UI.MainActivity;
 import com.example.withu.R;
 import com.example.withu.UI.activity_fragment.MainActivityFragment;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -27,8 +28,6 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
-
-
 
         mAuth = FirebaseAuth.getInstance();
 
@@ -62,16 +61,47 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin.setEnabled(false);
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnSuccessListener(authResult -> {
-                    Toast.makeText(this, R.string.msg_login_success, Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(LoginActivity.this, MainActivityFragment.class);
-                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                    startActivity(intent);
-                    finish();
+                    FirebaseUser user = authResult.getUser();
+                    if (user == null) {
+                        btnLogin.setEnabled(true);
+                        return;
+                    }
+
+                    // Refresh user state so recently clicked verification links are recognized immediately
+                    user.reload().addOnCompleteListener(reloadTask -> {
+                        if (user.isEmailVerified()) {
+                            Toast.makeText(this, R.string.msg_login_success, Toast.LENGTH_SHORT).show();
+                            Intent intent = new Intent(LoginActivity.this, MainActivityFragment.class);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            startActivity(intent);
+                            finish();
+                        } else {
+                            btnLogin.setEnabled(true);
+                            showUnverifiedDialog(user);
+                        }
+                    });
                 })
                 .addOnFailureListener(e -> {
                     btnLogin.setEnabled(true);
                     Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
                 });
+    }
+
+    private void showUnverifiedDialog(FirebaseUser user) {
+        new AlertDialog.Builder(this)
+                .setTitle("Email Not Verified")
+                .setMessage("Please verify your email address using the link sent to your inbox (check Spam if needed) before logging in.")
+                .setPositiveButton("Resend Email", (dialog, which) -> {
+                    user.sendEmailVerification()
+                            .addOnSuccessListener(unused ->
+                                    Toast.makeText(this, "Verification email resent!", Toast.LENGTH_LONG).show())
+                            .addOnFailureListener(e ->
+                                    Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show())
+                            .addOnCompleteListener(t -> mAuth.signOut());
+                })
+                .setNegativeButton("OK", (dialog, which) -> mAuth.signOut())
+                .setCancelable(false)
+                .show();
     }
 
     private void resetPassword() {

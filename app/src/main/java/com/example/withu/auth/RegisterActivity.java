@@ -9,12 +9,12 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.withu.UI.MainActivity;
 import com.example.withu.R;
-import com.example.withu.UI.activity_fragment.MainActivityFragment;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.HashMap;
@@ -31,8 +31,6 @@ public class RegisterActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
-
-
 
         mAuth = FirebaseAuth.getInstance();
 
@@ -75,24 +73,27 @@ public class RegisterActivity extends AppCompatActivity {
         btnRegister.setEnabled(false);
         mAuth.createUserWithEmailAndPassword(email, password)
                 .addOnSuccessListener(authResult -> {
-                    if (authResult.getUser() != null) {
-                        String uid = authResult.getUser().getUid();
+                    FirebaseUser user = authResult.getUser();
+                    if (user != null) {
+                        String uid = user.getUid();
                         Map<String, Object> profile = new HashMap<>();
                         profile.put("name", name);
                         profile.put("phone", phone);
                         profile.put("email", email);
 
+                        // 1. Save user profile while still signed in
                         FirebaseDatabase.getInstance()
                                 .getReference("users")
                                 .child(uid)
                                 .child("profile")
                                 .setValue(profile)
-                                .addOnCompleteListener(task -> {
-                                    Toast.makeText(this, R.string.msg_account_created, Toast.LENGTH_SHORT).show();
-                                    Intent intent = new Intent(RegisterActivity.this, MainActivityFragment.class);
-                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                                    startActivity(intent);
-                                    finish();
+                                .addOnCompleteListener(dbTask -> {
+                                    // 2. Send verification email, then sign out and route to Login
+                                    user.sendEmailVerification()
+                                            .addOnCompleteListener(verifyTask -> {
+                                                mAuth.signOut();
+                                                showVerificationSentDialog(email, verifyTask.isSuccessful());
+                                            });
                                 });
                     }
                 })
@@ -100,5 +101,23 @@ public class RegisterActivity extends AppCompatActivity {
                     btnRegister.setEnabled(true);
                     Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
                 });
+    }
+
+    private void showVerificationSentDialog(String email, boolean emailSent) {
+        String message = emailSent
+                ? "Your account has been created! We sent a verification link to " + email + ". Please check your inbox (or Spam folder) and verify your email before logging in."
+                : "Your account was created, but we couldn't send the verification email right now. Please try logging in to resend it.";
+
+        new AlertDialog.Builder(this)
+                .setTitle("Verify Your Email")
+                .setMessage(message)
+                .setPositiveButton("Go to Login", (dialog, which) -> {
+                    Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                })
+                .setCancelable(false)
+                .show();
     }
 }

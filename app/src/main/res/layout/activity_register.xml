@@ -92,26 +92,38 @@
         android:inputType="textEmailAddress"
         android:textColor="@color/withu_ink"
         android:textColorHint="@color/withu_text_muted"
-        app:layout_constraintBottom_toTopOf="@id/etRegPassword"
+        app:layout_constraintBottom_toTopOf="@id/tilRegPassword"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/etRegPhone" />
 
-    <EditText
-        android:id="@+id/etRegPassword"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilRegPassword"
         android:layout_width="0dp"
-        android:layout_height="54dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:autofillHints="newPassword"
-        android:background="@drawable/bg_input_field"
-        android:hint="@string/hint_password_min"
-        android:inputType="textPassword"
-        android:textColor="@color/withu_ink"
-        android:textColorHint="@color/withu_text_muted"
+        app:boxBackgroundMode="none"
+        app:endIconMode="password_toggle"
+        app:endIconTint="@color/withu_text_muted"
+        app:hintEnabled="false"
         app:layout_constraintBottom_toTopOf="@id/btnRegister"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etRegEmail" />
+        app:layout_constraintTop_toBottomOf="@id/etRegEmail">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etRegPassword"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:autofillHints="newPassword"
+            android:background="@drawable/bg_input_field"
+            android:hint="@string/hint_password_min"
+            android:inputType="textPassword"
+            android:paddingEnd="48dp"
+            android:textColor="@color/withu_ink"
+            android:textColorHint="@color/withu_text_muted" />
+
+    </com.google.android.material.textfield.TextInputLayout>
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnRegister"
@@ -127,7 +139,7 @@
         app:layout_constraintBottom_toTopOf="@id/tvGoToLogin"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etRegPassword" />
+        app:layout_constraintTop_toBottomOf="@id/tilRegPassword" />
 
     <TextView
         android:id="@+id/tvGoToLogin"

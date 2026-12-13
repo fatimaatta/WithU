@@ -60,26 +60,38 @@
       android:inputType="textEmailAddress"
       android:textColor="@color/withu_ink"
       android:textColorHint="@color/withu_text_muted"
-      app:layout_constraintBottom_toTopOf="@id/etLoginPassword"
+      app:layout_constraintBottom_toTopOf="@id/tilLoginPassword"
       app:layout_constraintEnd_toEndOf="parent"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toBottomOf="@id/tvLoginSubtitle" />
 
-  <EditText
-      android:id="@+id/etLoginPassword"
+  <com.google.android.material.textfield.TextInputLayout
+      android:id="@+id/tilLoginPassword"
       android:layout_width="0dp"
-      android:layout_height="54dp"
+      android:layout_height="wrap_content"
       android:layout_marginTop="14dp"
-      android:autofillHints="password"
-      android:background="@drawable/bg_input_field"
-      android:hint="@string/hint_password"
-      android:inputType="textPassword"
-      android:textColor="@color/withu_ink"
-      android:textColorHint="@color/withu_text_muted"
+      app:boxBackgroundMode="none"
+      app:endIconMode="password_toggle"
+      app:endIconTint="@color/withu_text_muted"
+      app:hintEnabled="false"
       app:layout_constraintBottom_toTopOf="@id/tvForgotPassword"
       app:layout_constraintEnd_toEndOf="parent"
       app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/etLoginEmail" />
+      app:layout_constraintTop_toBottomOf="@id/etLoginEmail">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/etLoginPassword"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:autofillHints="password"
+        android:background="@drawable/bg_input_field"
+        android:hint="@string/hint_password"
+        android:inputType="textPassword"
+        android:paddingEnd="48dp"
+        android:textColor="@color/withu_ink"
+        android:textColorHint="@color/withu_text_muted" />
+
+  </com.google.android.material.textfield.TextInputLayout>
 
   <TextView
       android:id="@+id/tvForgotPassword"
@@ -93,7 +105,7 @@
       android:textStyle="bold"
       app:layout_constraintBottom_toTopOf="@id/btnLogin"
       app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/etLoginPassword" />
+      app:layout_constraintTop_toBottomOf="@id/tilLoginPassword" />
 
   <androidx.appcompat.widget.AppCompatButton
       android:id="@+id/btnLogin"
