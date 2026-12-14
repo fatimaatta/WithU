@@ -9,24 +9,18 @@ import android.content.pm.PackageManager;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Looper;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.telephony.SmsManager;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 
 import com.example.withu.R;
 import com.example.withu.contacts.AppDatabase;
 import com.example.withu.contacts.ContactEntity;
 import com.google.android.gms.location.FusedLocationProviderClient;
-import com.google.android.gms.location.LocationCallback;
-import com.google.android.gms.location.LocationRequest;
-import com.google.android.gms.location.LocationResult;
 import com.google.android.gms.location.LocationServices;
-import com.google.android.gms.location.Priority;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
@@ -47,7 +41,6 @@ public class SosManager {
     private final SharedPreferences prefs;
     private final EmergencyAudioRecorder audioRecorder;
 
-    private LocationCallback liveLocationCallback;
     private boolean isSosActive = false;
 
     private SosManager(Context context) {
@@ -68,6 +61,7 @@ public class SosManager {
     public boolean isSosActive() {
         return isSosActive;
     }
+
     public boolean isManualRecordingActive() {
         return audioRecorder != null && audioRecorder.isRecording() && audioRecorder.isManualMode();
     }
@@ -83,6 +77,7 @@ public class SosManager {
             audioRecorder.stopRecording();
         }
     }
+
     public boolean isAudioRecording() {
         return audioRecorder != null && audioRecorder.isRecording();
     }
@@ -102,7 +97,9 @@ public class SosManager {
 
         vibrateConfirmation();
         audioRecorder.startRecording();
-        startLiveFirebaseTracking(trackId);
+
+        pushInitialLocationSnapshot(trackId);
+        SosLocationService.startLocationService(appContext);
         dispatchSosSmsToTrustedContacts(activityContext, trackId);
 
         Toast.makeText(appContext, R.string.msg_sos_triggered, Toast.LENGTH_LONG).show();
@@ -112,25 +109,20 @@ public class SosManager {
         isSosActive = false;
         prefs.edit().putBoolean("is_sos_active", false).apply();
 
-        if (liveLocationCallback != null) {
-            fusedLocationClient.removeLocationUpdates(liveLocationCallback);
-            liveLocationCallback = null;
-        }
-
+        SosLocationService.stopLocationService(appContext);
         audioRecorder.stopRecording();
 
         Toast.makeText(appContext, R.string.msg_sos_stopped, Toast.LENGTH_SHORT).show();
     }
 
-    @SuppressLint("MissingPermission")
     public void resumeTrackingIfActive() {
-        if (isSosActive && liveLocationCallback == null) {
-            startLiveFirebaseTracking(getTrackId());
+        if (isSosActive) {
+            SosLocationService.startLocationService(appContext);
         }
     }
 
     @SuppressLint("MissingPermission")
-    private void startLiveFirebaseTracking(String trackId) {
+    private void pushInitialLocationSnapshot(String trackId) {
         boolean hasFine = ContextCompat.checkSelfPermission(appContext,
                 Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
         boolean hasCoarse = ContextCompat.checkSelfPermission(appContext,
@@ -145,42 +137,14 @@ public class SosManager {
                 .child(trackId);
 
         fusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
-            if (location != null) {
-                pushLocationToFirebase(liveAlertRef, location);
+            if (location != null && isSosActive) {
+                Map<String, Object> payload = new HashMap<>();
+                payload.put("latitude", location.getLatitude());
+                payload.put("longitude", location.getLongitude());
+                payload.put("timestamp", System.currentTimeMillis());
+                liveAlertRef.setValue(payload);
             }
         });
-
-        LocationRequest locationRequest = new LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 3000L)
-                .setMinUpdateIntervalMillis(2000L)
-                .build();
-
-        if (liveLocationCallback != null) {
-            fusedLocationClient.removeLocationUpdates(liveLocationCallback);
-        }
-
-        liveLocationCallback = new LocationCallback() {
-            @Override
-            public void onLocationResult(@NonNull LocationResult locationResult) {
-                Location latest = locationResult.getLastLocation();
-                if (latest != null && isSosActive) {
-                    pushLocationToFirebase(liveAlertRef, latest);
-                }
-            }
-        };
-
-        fusedLocationClient.requestLocationUpdates(
-                locationRequest,
-                liveLocationCallback,
-                Looper.getMainLooper()
-        );
-    }
-
-    private void pushLocationToFirebase(DatabaseReference ref, Location location) {
-        Map<String, Object> payload = new HashMap<>();
-        payload.put("latitude", location.getLatitude());
-        payload.put("longitude", location.getLongitude());
-        payload.put("timestamp", System.currentTimeMillis());
-        ref.setValue(payload);
     }
 
     @SuppressLint("MissingPermission")

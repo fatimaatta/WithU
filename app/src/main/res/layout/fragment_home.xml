@@ -121,19 +121,6 @@
                 android:src="@android:drawable/ic_dialog_map"
                 app:tint="@color/white" />
 
-            <TextView
-                android:id="@+id/tvLocationBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:background="@drawable/bg_pill_blush"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="4dp"
-                android:text="@string/status_gps_ready"
-                android:textColor="@color/withu_crimson"
-                android:textSize="11sp"
-                android:textStyle="bold" />
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -141,7 +128,7 @@
                 android:layout_centerVertical="true"
                 android:layout_marginStart="14dp"
                 android:layout_marginEnd="8dp"
-                android:layout_toStartOf="@id/tvLocationBadge"
+
                 android:layout_toEndOf="@id/ivIconLocation">
 
                 <TextView

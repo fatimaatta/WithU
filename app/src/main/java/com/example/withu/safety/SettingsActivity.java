@@ -59,8 +59,6 @@ public class SettingsActivity extends AppCompatActivity {
         AppCompatButton btnResetPasswordSettings = findViewById(R.id.btnResetPasswordSettings);
         AppCompatButton btnLogoutSettings = findViewById(R.id.btnLogoutSettings);
 
-        tvSettingsEmail.setText(currentUser.getEmail());
-
         SharedPreferences prefs = getSharedPreferences("WithUPrefs", MODE_PRIVATE);
         switchSettingsShake.setChecked(prefs.getBoolean("shake_sos_enabled", true));
         switchSettingsShake.setOnCheckedChangeListener((buttonView, isChecked) ->
